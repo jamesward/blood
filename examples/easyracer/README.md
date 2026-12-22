@@ -2,7 +2,7 @@
 
 Readable, standalone Blood implementations of all 15 [EasyRacer](https://github.com/jamesward/easyracer) scenarios on `std.tasks.PoolTasks` and `pkg/http` (`http.Client.Reactor` and `http.ClientReactorCore`).
 
-Per EasyRacer's `RULES.md`, scenarios under `src/scenario1.blood`..`src/scenario15.blood` do not share helper code beyond `easyracer.url`, the CLI entry point (`src/main.blood`), and the library-configured `http.Client` / `http.ClientReactorConfig`.
+Per EasyRacer's `RULES.md`, scenarios under `src/scenario1.blood`..`src/scenario15.blood` do not share helper code beyond `easyracer.url`, the CLI entry point, and the library-configured `http.Client` / `http.ClientReactorConfig`.
 
 ## How each scenario runs
 
@@ -26,27 +26,10 @@ Documented `RULES.md` exceptions for `http.ClientReactorCore`: scenario 3 drives
 
 Scenario 10 reads process CPU ticks from `/proc/self/stat` (Linux) to stay zero-FFI. `src/easyracer_tests.blood` covers scenarios 1–9 and 11–15 offline over loopback (including real overlap on scenario 3, release counts on 8 and 12, release-before-after ordering on 12, peak concurrency on 13 and 14, and fail-fast cancellation on 15).
 
-## Build and verify
+## Use from Easy Racer
 
-From a checkout with `blood` on `PATH` (outside the root `workspace.blood`):
-
-```sh
-examples/easyracer/build.sh /tmp/easyracer
-docker run --rm -d --name easyracer-srv --ulimit nofile=65536:65536 -p 8080:8080 -e EASYRACER_SEED=demo ghcr.io/jamesward/easyracer
-ready=0
-for _ in $(seq 1 100); do
-    if docker logs easyracer-srv 2>&1 | grep -q "Started server"; then ready=1; break; fi
-    if [ "$(docker inspect -f '{{.State.Running}}' easyracer-srv 2>/dev/null || echo false)" != "true" ]; then break; fi
-    sleep 0.2
-done
-[ "$ready" = 1 ] || { echo "server failed to start" >&2; exit 1; }
-ulimit -n 65536
-failed=0
-for n in $(seq 1 15); do
-    printf '%2d: ' "$n"
-    /tmp/easyracer "$n" http://127.0.0.1:8080 || failed=1
-    if [ "$n" = 3 ]; then sleep 5; fi
-done
-docker stop easyracer-srv
-exit "$failed"
-```
+This fork packages the scenarios as a library: each scenario is in namespace `easyracer.scenario<n>`, and the CLI
+entry point is in the Easy Racer repository's
+[`blood-stdlib`](https://github.com/jamesward/easyracer/tree/main/blood-stdlib) client, which depends on this
+folder as a Blood Git package. Blood refuses a `main` that reads the command line (`std.sys.Env`) when it's in a
+dependency, so `main` can't live here. Build and verify the client from that directory.

@@ -1,4 +1,4 @@
-namespace scenario11
+namespace easyracer.scenario11
 
 /// Nested race: if both arms of the inner race fail, the inner race fails cleanly
 /// without hanging or aborting the outer race.

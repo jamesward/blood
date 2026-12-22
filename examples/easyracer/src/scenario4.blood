@@ -1,4 +1,4 @@
-namespace scenario4
+namespace easyracer.scenario4
 
 /// Race 2 concurrent GET /4 requests; the first has a 1-second timeout.
 pub fn run(base: str) -> str

@@ -1,4 +1,4 @@
-namespace scenario1
+namespace easyracer.scenario1
 
 /// Race 2 concurrent GET /1 requests; the first 2xx wins and the loser is cancelled.
 pub fn run(base: str) -> str needs { http.Client, std.tasks.Tasks } fails { http.ClientError } {

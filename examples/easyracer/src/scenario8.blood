@@ -1,4 +1,4 @@
-namespace scenario8
+namespace easyracer.scenario8
 
 /// Sends one GET request through `ClientReactorCore` directly so cleanup still completes
 /// when the enclosing task scope is already cancelled (`http.Client.Reactor` and `http.HttpStream`

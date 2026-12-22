@@ -1,4 +1,4 @@
-namespace scenario14
+namespace easyracer.scenario14
 
 /// 100 items (0..100), strictly 10 open at a time; each attempt has a 1-second timeout and is
 /// cancelled and retried only on timeout until it returns 200, then GET /14?result=<id>.

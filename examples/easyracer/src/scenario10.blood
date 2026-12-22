@@ -1,4 +1,4 @@
-namespace scenario10
+namespace easyracer.scenario10
 
 /// Hashes across `workers` pool tasks until `stop` is cancelled.
 priv fn burn(stop: std.tasks.CancelToken, workers: u64) needs { std.tasks.Tasks } {

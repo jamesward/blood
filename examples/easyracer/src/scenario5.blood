@@ -1,4 +1,4 @@
-namespace scenario5
+namespace easyracer.scenario5
 
 /// Race 2 concurrent GET /5 requests where a non-2xx response loses.
 pub fn run(base: str) -> str needs { http.Client, std.tasks.Tasks } fails { http.ClientError } {

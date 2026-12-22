@@ -1,4 +1,4 @@
-namespace scenario7
+namespace easyracer.scenario7
 
 /// Hedged GET /7: start the first request, wait 3 seconds, then start the second.
 /// If the first wins early, the sleep is cancelled without sending the second request.

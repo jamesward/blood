@@ -1,4 +1,4 @@
-namespace scenario3
+namespace easyracer.scenario3
 
 /// Race 10,000 concurrent GET /3 requests on one OS thread using `http.ClientReactorCore`.
 /// One connection errors and is ignored; the first 200 wins and shutdown closes every other socket.

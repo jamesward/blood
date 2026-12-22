@@ -1,4 +1,4 @@
-namespace scenario13
+namespace easyracer.scenario13
 
 /// 200 concurrent GET /13?<id> requests with strictly 10 open at a time, then GET /13?result=<id>.
 pub fn run(base: str) -> str

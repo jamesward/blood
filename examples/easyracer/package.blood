@@ -3,11 +3,19 @@
 /// Each file under `src/scenario1.blood`..`src/scenario15.blood` follows EasyRacer's isolation
 /// rules: scenarios share only URL assembly (`easyracer.url`), the CLI entry point, and the
 /// library-configured `http.Client` / `http.ClientReactorConfig`.
+///
+/// This package is a Git dependency of the Easy Racer `blood-stdlib` client, which has the entry
+/// point. `http` comes from the Blood release, since a fetched package can't use this repository's
+/// workspace members.
 Package {
     name: "easyracer"
     src: "src"
-    entry: "easyracer.main"
     deps: [
-        Dep { name: "http", caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler] }
+        Dep { name: "http", source: .Blood, caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler] }
+    ]
+    grants: [
+        Grant { via: ["http", "schedule"], caps: [.Clock] }
+        Grant { via: ["http", "tls"], caps: [.Fs] }
+        Grant { via: ["http", "tls.io"], caps: [.Fs, .Net] }
     ]
 }
